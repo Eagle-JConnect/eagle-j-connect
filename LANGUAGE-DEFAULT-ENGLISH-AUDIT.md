@@ -1,25 +1,13 @@
-# Eagle-J Connect — English Default Language Update
+# English Default Language — Follow-up Correction
 
-## Language behavior
-
-- English (`en`) is the first-visit default across all 28 HTML pages.
-- Every page declares `lang="en"` and every language selector places English first.
-- The shared language engine defaults and falls back to English.
-- Language preferences are saved under both `eagleJConnectLanguage` and the legacy `selectedLanguage` key.
-- Haitian Creole and French remain available in the language selector; Spanish remains available on pages that already offered it.
-- Static interface text, common placeholders, accessible labels, and app-generated dynamic messages have English translations.
-- User-submitted business names, descriptions, and other listing content are intentionally not machine-translated.
-
-## Verification performed
-
-- Checked all 28 HTML pages for English document language and English-first language selectors.
-- Checked visible static text nodes, language attributes, placeholders, and `data-i18n` keys against the English translation map.
-- Checked the first-visit default and fallback logic in the shared language engine and related scripts.
-- Ran JavaScript syntax checks on all 10 external JavaScript files and all inline page scripts.
-- Result: zero issues in the static language and syntax audit.
+- English remains the first-visit default and unsupported-language fallback.
+- Added English phrase coverage for previously untranslated page content, including Dashboard, Employer, Job Seeker, Post a Job, Business, Listings, Contact, Registration, Login, Profile, Social Media, Jobs, and member pages.
+- Expanded translation coverage for dynamically inserted text and added observation of text-node updates.
+- Preserved Haitian Creole and French as selectable languages; existing Spanish options remain where present.
+- Preserved user-submitted listing content from automatic translation.
+- All 28 top-level HTML pages declare `lang="en"`.
+- All top-level JavaScript files pass `node --check`.
 
 ## Scope and limitations
 
-- No Supabase tables, policies, records, or authentication settings were changed.
-- No live end-to-end login, posting, upload, or Supabase integration test was performed as part of this language update.
-- User-generated content and raw third-party/provider error messages may still appear in the language in which they were submitted or returned; the Eagle-J Connect interface itself defaults to English.
+This is a source-level correction and static validation. It is not a live browser end-to-end test. Supabase authentication, posting, uploads, and third-party provider responses still need live testing. User-submitted business names/descriptions are intentionally not machine-translated, and external provider error messages may be returned in the provider's language.
