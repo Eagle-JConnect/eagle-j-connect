@@ -1135,7 +1135,7 @@
     if(window.EagleJLanguage && typeof window.EagleJLanguage.getLanguage === "function"){
       return window.EagleJLanguage.getLanguage();
     }
-    return localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("selectedLanguage") || "ht";
+    return localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("selectedLanguage") || "en";
   }
 
   function tr(original, language=lang()){

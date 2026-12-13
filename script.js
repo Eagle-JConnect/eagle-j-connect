@@ -51,7 +51,7 @@ async function shareEaglePost(button){
   try{
     if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
       await navigator.clipboard.writeText(combined);
-      alert("Lyen ak detay piblikasyon an kopye. Ou kapab kole li sou rezo sosyal ou.");
+      alert(window.EagleJLanguage?.translate("Lyen ak detay piblikasyon an kopye. Ou kapab kole li sou rezo sosyal ou.") || "Lyen ak detay piblikasyon an kopye. Ou kapab kole li sou rezo sosyal ou.");
       return;
     }
   }catch(error){
@@ -311,7 +311,7 @@ async function api(path,options={}){
     // Browser's generic "Failed to fetch" usually means connectivity, CORS,
     // blocked request, or a Supabase endpoint issue; preserve a useful message.
     const detail = networkError && networkError.message ? networkError.message : "Network request failed";
-    throw new Error(`Koneksyon ak Supabase echwe (${detail}). Verifye entènèt la, SUPABASE_URL, ak si pwojè Supabase la aktif.`);
+    throw new Error(`${window.EagleJLanguage?.translate("Koneksyon ak Supabase echwe") || "Connection to Supabase failed"} (${detail}). ${window.EagleJLanguage?.translate("Verifye entènèt la, SUPABASE_URL, ak si pwojè Supabase la aktif.") || "Check your internet connection, SUPABASE_URL, and whether the Supabase project is active."}`);
   }
 
   const text=await r.text();
@@ -734,11 +734,12 @@ async function loginUser(e){
     if(!profile){
       // Keep the authenticated session. A temporary SELECT/RLS error must not erase
       // the user's login tokens or silently lock the administrator out.
+      const selectedLanguage=localStorage.getItem("eagleJConnectLanguage")||localStorage.getItem("selectedLanguage")||"en";
       const reason=profileRequestError?.message
-        ? ` Supabase di: ${profileRequestError.message}.`
-        : " Supabase pa jwenn yon ranje pou ID itilizatè sa a nan public.profiles.";
+        ? (selectedLanguage==="ht"?` Supabase di: ${profileRequestError.message}.`:selectedLanguage==="fr"?` Supabase indique : ${profileRequestError.message}.`:` Supabase says: ${profileRequestError.message}.`)
+        : (selectedLanguage==="ht"?" Supabase pa jwenn yon ranje pou ID itilizatè sa a nan public.profiles.":selectedLanguage==="fr"?" Supabase n’a trouvé aucune ligne pour cet identifiant dans public.profiles.":" Supabase did not find a row for this user ID in public.profiles.");
       throw new Error(
-        `Ou konekte nan Auth, men nou pa kapab konfime pwofil Eagle-J Connect la.${reason} Sesyon an pa efase; verifye pwofil/RLS anvan ou eseye ankò.`
+        `${window.EagleJLanguage?.translate("Ou konekte nan Auth, men nou pa kapab konfime pwofil Eagle-J Connect la.") || "You are signed in to Auth, but we could not confirm your Eagle-J Connect profile."}${reason} ${window.EagleJLanguage?.translate("Sesyon an pa efase; verifye pwofil/RLS anvan ou eseye ankò.") || "Your session has not been deleted; check the profile/RLS setup before trying again."}`
       );
     }
 
@@ -1003,7 +1004,7 @@ async function loadDashboard(){
 async function loadMyBusinessListings(session = getSession()) {
   const host = qs("myBusinessListings");
   if (!host || !session?.user?.id) return;
-  const lang = (() => { try { return localStorage.getItem("selectedLanguage") || "ht"; } catch(e) { return "ht"; } })();
+  const lang = (() => { try { return localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("selectedLanguage") || "en"; } catch(e) { return "en"; } })();
   const labels = {
     ht:{loading:"Anons ou yo ap chaje...",empty:"Ou poko kreye okenn anons.",error:"Nou pa kapab chaje anons ou yo.",edit:"✏️ Modifye",status:"Estati",pending:"An atant validasyon",approved:"Apwouve",rejected:"Refize",price:"Pri / Tarif pa presize",view:"Gade anons"},
     en:{loading:"Loading your listings...",empty:"You have not created any listings yet.",error:"We could not load your listings.",edit:"✏️ Edit",status:"Status",pending:"Pending review",approved:"Approved",rejected:"Rejected",price:"Price / rate not specified",view:"View listing"},
@@ -1578,7 +1579,7 @@ function renderJobs(){
               data-share-text="${attr([company, location, salary ? "Salè: " + salary : "", job.description || ""].filter(Boolean).join(" • "))}"
               data-share-url="${attr(eagleJobShareUrl(job))}"
               onclick="event.stopPropagation(); shareEaglePost(this)"
-              aria-label="Pataje travay ${attr(title)}"
+              aria-label="Share job ${attr(title)}"
             >🔗 Share</button>
           </div>
 
@@ -1825,11 +1826,11 @@ function setupBusinessImagePicker(){
       const previewUrl=URL.createObjectURL(file);
       preview._eaglePreviewUrls.push(previewUrl);
       img.src=previewUrl;
-      img.onerror=()=>{ img.removeAttribute("src"); img.alt="Pa kapab montre foto sa a: "+file.name; };
+      img.onerror=()=>{ img.removeAttribute("src"); img.alt="Unable to display this photo: "+file.name; };
       const caption=document.createElement("span"); caption.textContent=file.name;
       item.append(img,caption); preview.append(item);
     });
-    if(files.length) msg("formMessage",`📸 ${files.length} foto chwazi. Yo pral monte lè ou pibliye anons la.`,"success");
+    if(files.length){const selectedLanguage=localStorage.getItem("eagleJConnectLanguage")||localStorage.getItem("selectedLanguage")||"en";const photoMessage=selectedLanguage==="ht"?`📸 ${files.length} foto chwazi. Yo pral monte lè ou pibliye anons la.`:selectedLanguage==="fr"?`📸 ${files.length} photos sélectionnées. Elles seront téléversées lors de la publication de l’annonce.`:`📸 ${files.length} photos selected. They will upload when you publish the listing.`;msg("formMessage",photoMessage,"success");}
   });
 }
 
@@ -2397,7 +2398,7 @@ function renderBusinesses(){
   if(count){
 
     count.textContent=
-      `${rows.length} anons disponib`;
+      `${rows.length} ${((localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("selectedLanguage") || "en")==="ht")?"anons disponib":((localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("selectedLanguage") || "en")==="fr")?"annonces disponibles":"listings available"}`;
 
   }
 
@@ -2447,7 +2448,7 @@ function renderBusinesses(){
           data-listing-id="${attr(b.id)}"
           role="link"
           tabindex="0"
-          aria-label="Ouvri anons: ${attr(b.business_name || 'Anons')}"
+          aria-label="Open listing: ${attr(b.business_name || 'Listing')}"
           onclick="if(!event.target.closest('a,button,input,select,textarea,label')) openBusinessAd('${attr(b.id)}')"
           onkeydown="if((event.key==='Enter'||event.key===' ') && !event.target.closest('a,button,input,select,textarea,label')){event.preventDefault();openBusinessAd('${attr(b.id)}')}"
         >
@@ -2497,7 +2498,7 @@ function renderBusinesses(){
             </div>
 
 
-            <h3>
+            <h3 data-no-translate>
               ${esc(
                 b.business_name ||
                 "Anons"
@@ -2507,7 +2508,7 @@ function renderBusinesses(){
 
             <div class="meta">
 
-              <span class="badge">
+              <span class="badge" data-no-translate>
                 📍 ${esc(
                   b.location ||
                   "—"
@@ -2519,7 +2520,7 @@ function renderBusinesses(){
 
                   ? `
 
-                    <span class="badge">
+                    <span class="badge" data-no-translate>
                       ${esc(cat)}
                     </span>
 
@@ -2536,7 +2537,7 @@ function renderBusinesses(){
 
                 ? `
 
-                  <p class="price-line">
+                  <p class="price-line" data-no-translate>
                     💰 ${esc(
                       b.price
                     )}
@@ -2548,7 +2549,7 @@ function renderBusinesses(){
             }
 
 
-            <p class="card-description">
+            <p class="card-description" data-no-translate>
               ${esc(
                 b.description ||
                 ""
@@ -2605,15 +2606,15 @@ function renderBusinesses(){
                 data-share-text="${attr([b.location || "", b.price ? "Pri: " + b.price : "", b.description || ""].filter(Boolean).join(" • "))}"
                 data-share-url="${attr(new URL("anons.html?id=" + encodeURIComponent(b.id), window.location.href).href)}"
                 onclick="event.stopPropagation(); shareEaglePost(this)"
-                aria-label="Pataje anons ${attr(b.business_name || "") }"
+                aria-label="Share listing ${attr(b.business_name || "") }"
               >🔗 Share</button>
 
             </div>
 
 
             <div class="view-link listing-view-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-              <a class="btn btn-primary btn-small" href="anons.html?id=${encodeURIComponent(b.id)}" onclick="event.stopPropagation()" aria-label="Voir annonce ${attr(b.business_name || "anons")}">Voir annonce →</a>
-              <a class="btn btn-secondary btn-small" href="biznis.html#listing-${encodeURIComponent(b.id)}" onclick="event.stopPropagation()" aria-label="Voir business ${attr(b.business_name || "business")}">Voir business →</a>
+              <a class="btn btn-primary btn-small" href="anons.html?id=${encodeURIComponent(b.id)}" onclick="event.stopPropagation()" aria-label="View listing ${attr(b.business_name || "listing")}">View Listing →</a>
+              <a class="btn btn-secondary btn-small" href="biznis.html#listing-${encodeURIComponent(b.id)}" onclick="event.stopPropagation()" aria-label="View business ${attr(b.business_name || "business")}">View Business →</a>
             </div>
 
           </div>
@@ -2819,7 +2820,7 @@ async function loadBusinessDetail(){
       }
 
 
-      <p style="white-space:pre-line">
+      <p data-no-translate style="white-space:pre-line">
 
         ${esc(
           b.description
@@ -2954,7 +2955,7 @@ window.openBusinessImage=function(url){
     overlay=document.createElement("div");
     overlay.id="businessImageViewer";
     overlay.className="image-viewer-overlay";
-    overlay.innerHTML='<button type="button" class="image-viewer-close" aria-label="Fèmen foto a">×</button><img alt="Foto anons la">';
+    overlay.innerHTML='<button type="button" class="image-viewer-close" aria-label="Close image">×</button><img alt="Listing image">';
     overlay.addEventListener("click",event=>{if(event.target===overlay || event.target.closest(".image-viewer-close")) overlay.remove();});
     document.body.appendChild(overlay);
   }
@@ -3093,7 +3094,7 @@ async function loadUsersDirectory(){
     if(count){
 
       count.textContent=
-        `${users.length} itilizatè afiche`;
+        `${users.length} ${((localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("selectedLanguage") || "en")==="ht")?"itilizatè afiche":((localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("eagleJConnectLanguage") || localStorage.getItem("selectedLanguage") || "en")==="fr")?"membres affichés":"members listed"}`;
 
     }
 

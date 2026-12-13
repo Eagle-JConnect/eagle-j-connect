@@ -320,11 +320,8 @@
 
     if(!s||s.user.id===authUserId)return;
 
-    if(!confirm(
-      "Retire pwofil itilizatè sa a? "+
-      "Li pap kapab konekte atravè sit la apre sa. "+
-      "Sa pa efase Auth user la nan Supabase."
-    ))return;
+    const removePrompt="Retire pwofil itilizatè sa a? Li pap kapab konekte atravè sit la apre sa. Sa pa efase Auth user la nan Supabase.";
+    if(!confirm(window.EagleJLanguage?.translate(removePrompt)||removePrompt))return;
 
     try{
 
@@ -761,9 +758,8 @@
     id
   ){
 
-    if(!confirm(
-      "Efase anons sa a nèt nan baz done a?"
-    ))return;
+    const deletePrompt="Efase anons sa a nèt nan baz done a?";
+    if(!confirm(window.EagleJLanguage?.translate(deletePrompt)||deletePrompt))return;
 
     try{
 

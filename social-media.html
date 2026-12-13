@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ht">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -14,7 +14,7 @@
       <img src="Logo.jpg" alt="Eagle-J Connect logo">
       <div><h2>Eagle-J Connect</h2><span>Connect • Discover • Grow</span></div>
     </a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvri meni" aria-expanded="false" aria-controls="menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
     <nav id="menu" aria-label="Navigasyon prensipal">
       <a href="index.html">Akèy</a>
       <a href="travay.html">Travay</a>
@@ -25,7 +25,11 @@
       <a href="login.html" data-auth="guest">Konekte</a>
       <a href="profil.html" data-auth="user">Kont Mwen</a>
       <a href="#" id="logoutBtn" data-auth="user">Dekonekte</a>
-      <div class="language"><select id="languageSelect" aria-label="Chwazi lang"><option value="ht">🇭🇹 Kreyòl</option><option value="en">🇺🇸 English</option><option value="fr">🇫🇷 Français</option></select></div>
+      <div class="language"><select id="languageSelect" aria-label="Select language">
+          <option value="en">🇺🇸 English</option>
+          <option value="ht">🇭🇹 Kreyòl</option>
+          <option value="fr">🇫🇷 Français</option>
+        </select></div>
     </nav>
   </div>
 </header>
@@ -45,11 +49,11 @@
   <section class="social-card">
     <div class="section-title-row"><div><h2 data-i18n="social-connect-title">🔗 Konekte rezo sosyal yo</h2><p data-i18n="social-connect-help">Token ak sekrè yo pa dwe rete nan navigatè a. Koneksyon reyèl yo pase nan Supabase Edge Functions.</p></div><button class="secondary-btn" id="refreshConnections" type="button" data-i18n="social-refresh">🔄 Rafrechi</button></div>
     <div class="social-platform-grid" id="platformGrid">
-      <article class="platform-card" data-platform="facebook"><div class="platform-icon">f</div><div><h3>Facebook</h3><p data-i18n="social-facebook-help">Page publishing</p></div><button class="connect-btn" data-connect="facebook">Konekte</button><span class="connected-badge hidden">● Konekte</span></article>
-      <article class="platform-card" data-platform="instagram"><div class="platform-icon">◎</div><div><h3>Instagram</h3><p data-i18n="social-instagram-help">Business/Creator publishing</p></div><button class="connect-btn" data-connect="instagram">Konekte</button><span class="connected-badge hidden">● Konekte</span></article>
-      <article class="platform-card" data-platform="tiktok"><div class="platform-icon">♪</div><div><h3>TikTok</h3><p data-i18n="social-tiktok-help">Content Posting API</p></div><button class="connect-btn" data-connect="tiktok">Konekte</button><span class="connected-badge hidden">● Konekte</span></article>
-      <article class="platform-card" data-platform="youtube"><div class="platform-icon">▶</div><div><h3>YouTube</h3><p data-i18n="social-youtube-help">Video publishing</p></div><button class="connect-btn" data-connect="youtube">Konekte</button><span class="connected-badge hidden">● Konekte</span></article>
-      <article class="platform-card" data-platform="whatsapp"><div class="platform-icon">✆</div><div><h3>WhatsApp</h3><p data-i18n="social-whatsapp-help">Share / Business API ready</p></div><button class="connect-btn" data-connect="whatsapp">Konekte</button><span class="connected-badge hidden">● Konekte</span></article>
+      <article class="platform-card" data-platform="facebook"><div class="platform-icon">f</div><div><h3>Facebook</h3><p data-i18n="social-facebook-help">Page publishing</p></div><button class="connect-btn" data-connect="facebook">Connect</button><span class="connected-badge hidden">● Connected</span></article>
+      <article class="platform-card" data-platform="instagram"><div class="platform-icon">◎</div><div><h3>Instagram</h3><p data-i18n="social-instagram-help">Business/Creator publishing</p></div><button class="connect-btn" data-connect="instagram">Connect</button><span class="connected-badge hidden">● Connected</span></article>
+      <article class="platform-card" data-platform="tiktok"><div class="platform-icon">♪</div><div><h3>TikTok</h3><p data-i18n="social-tiktok-help">Content Posting API</p></div><button class="connect-btn" data-connect="tiktok">Connect</button><span class="connected-badge hidden">● Connected</span></article>
+      <article class="platform-card" data-platform="youtube"><div class="platform-icon">▶</div><div><h3>YouTube</h3><p data-i18n="social-youtube-help">Video publishing</p></div><button class="connect-btn" data-connect="youtube">Connect</button><span class="connected-badge hidden">● Connected</span></article>
+      <article class="platform-card" data-platform="whatsapp"><div class="platform-icon">✆</div><div><h3>WhatsApp</h3><p data-i18n="social-whatsapp-help">Share / Business API ready</p></div><button class="connect-btn" data-connect="whatsapp">Connect</button><span class="connected-badge hidden">● Connected</span></article>
     </div>
     <p class="small-note" data-i18n="social-whatsapp-note">WhatsApp ka sèvi kòm share link imedyatman; WhatsApp Business Cloud API mande konfigirasyon Meta Business separe.</p>
   </section>

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ht">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eagle-J Connect — Tès Peman</title>
+  <title>Eagle-J Connect — Payment Test</title>
   <link rel="stylesheet" href="style.css?v=payment-test-20261013-1">
   <style>
     .payment-test-wrap{max-width:760px;margin:36px auto;padding:0 16px}
@@ -25,23 +25,23 @@
       <img src="Logo.jpg" alt="Eagle-J Connect logo">
       <div><h2>Eagle-J Connect</h2><span>Connect • Discover • Grow</span></div>
     </a>
-    <a class="btn btn-secondary" href="index.html">Retounen sou sit la</a>
+    <a class="btn btn-secondary" href="index.html">Return to Website</a>
   </div>
 </header>
 <main class="payment-test-wrap">
   <section class="payment-test-card">
-    <p class="card-kicker">EAGLE-J CONNECT · ENVIRONNEMENT TÈS</p>
-    <h1>Tès tranzaksyon san lajan reyèl</h1>
-    <p>Paj sa a sèlman kreye tranzaksyon ki rete <strong>pending</strong>. Li pa konekte ak PayPal oswa Paddle, li pa chaje lajan, epi li pa aktive okenn abònman.</p>
-    <div class="payment-test-note"><strong>Enpòtan:</strong> Konekte sou Eagle-J Connect anvan ou itilize tès la. Pa kole okenn kle sekrè sou paj sa a.</div>
+    <p class="card-kicker">EAGLE-J CONNECT · TEST ENVIRONMENT</p>
+    <h1>Test Transactions Without Real Money</h1>
+    <p>This page only creates transactions that remain <strong>pending</strong>. It does not connect to PayPal or Paddle, charge money, or activate any subscription.</p>
+    <div class="payment-test-note"><strong>Important:</strong> Sign in to Eagle-J Connect before using this test. Do not paste any secret keys on this page.</div>
     <div class="payment-test-actions">
-      <button class="btn btn-primary" id="createTest" type="button">Kreye tranzaksyon tès</button>
-      <button class="btn btn-secondary" id="refreshTests" type="button">Verifye tranzaksyon mwen yo</button>
-      <a class="btn btn-secondary" href="login.html">Konekte</a>
+      <button class="btn btn-primary" id="createTest" type="button">Create Test Transaction</button>
+      <button class="btn btn-secondary" id="refreshTests" type="button">Refresh My Transactions</button>
+      <a class="btn btn-secondary" href="login.html">Log In</a>
     </div>
-    <div id="testStatus" class="payment-test-status" role="status" aria-live="polite">Ap verifye sesyon ou...</div>
-    <h2>Tranzaksyon tès resan yo</h2>
-    <div id="testRows">Pa gen done chaje ankò.</div>
+    <div id="testStatus" class="payment-test-status" role="status" aria-live="polite">Checking your session...</div>
+    <h2>Recent Test Transactions</h2>
+    <div id="testRows">No data has loaded yet.</div>
   </section>
 </main>
 <script>
@@ -72,8 +72,8 @@
   async function refresh(){
     const session = getSignedInSession();
     if (!session) {
-      say('Ou pa konekte. Konekte sou Eagle-J Connect, apre sa retounen sou paj tès la.');
-      rowsEl.textContent = 'Pa gen sesyon itilizatè.';
+      say('You are not signed in. Log in to Eagle-J Connect, then return to the test page.');
+      rowsEl.textContent = 'No user session.';
       return;
     }
     refreshBtn.disabled = true;
@@ -83,12 +83,12 @@
       const data = await response.json().catch(() => null);
       if (!response.ok) throw new Error(data?.message || data?.details || ('HTTP ' + response.status));
       if (!Array.isArray(data) || data.length === 0) {
-        rowsEl.textContent = 'Pa gen tranzaksyon tès pou kont sa a ankò.';
+        rowsEl.textContent = 'There are no test transactions for this account yet.';
       } else {
         const table = document.createElement('table');
         table.className = 'payment-test-table';
         const thead = document.createElement('thead');
-        thead.innerHTML = '<tr><th>Estati</th><th>Montan tès</th><th>ID tranzaksyon</th></tr>';
+        thead.innerHTML = '<tr><th>Status</th><th>Test Amount</th><th>Transaction ID</th></tr>';
         table.appendChild(thead);
         const tbody = document.createElement('tbody');
         data.forEach(item => {
@@ -103,9 +103,9 @@
         table.appendChild(tbody);
         rowsEl.replaceChildren(table);
       }
-      say('Sesyon verifye. Lis tranzaksyon yo ajou.');
+      say('Session verified. The transaction list is up to date.');
     } catch (error) {
-      say('Nou pa t kapab li tranzaksyon yo: ' + error.message + '. Verifye sesyon an ak règ RLS yo.');
+      say('We could not read the transactions: ' + error.message + '. Check the session and RLS policies.');
     } finally {
       refreshBtn.disabled = false;
     }
@@ -113,11 +113,11 @@
   async function createTestTransaction(){
     const session = getSignedInSession();
     if (!session) {
-      say('Ou pa konekte. Konekte sou sit la anvan ou kreye yon tranzaksyon tès.');
+      say('You are not signed in. Log in to the website before creating a test transaction.');
       return;
     }
     createBtn.disabled = true;
-    say('Ap kreye tranzaksyon tès la...');
+    say('Creating test transaction...');
     try {
       const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/create_ejc_test_payment', {
         method: 'POST',
@@ -126,10 +126,10 @@
       });
       const data = await response.json().catch(() => null);
       if (!response.ok) throw new Error(data?.message || data?.details || data?.hint || ('HTTP ' + response.status));
-      say('Tranzaksyon tès kreye. ID: ' + String(data) + '. Pa gen lajan ki deplase; estati a dwe rete pending.');
+      say('Test transaction created. ID: ' + String(data) + '. No money has moved; the status should remain pending.');
       await refresh();
     } catch (error) {
-      say('Tès la echwe: ' + error.message + '. Voye mesaj sa a pou nou korije fonksyon an san nou pa retire verifikasyon sekirite a.');
+      say('The test failed: ' + error.message + '. Send this message so we can fix the function without removing its security checks.');
     } finally {
       createBtn.disabled = false;
     }
